@@ -1,0 +1,114 @@
+Phase,Phase title,Level,Type,Title,Provider,University,Cost,URL
+1,Programming foundations,Beginner,Course,CS50x: Introduction to Computer Science,Harvard,Harvard,Free,https://cs50.harvard.edu/x/
+1,Programming foundations,Beginner,Course,CS50P: Introduction to Programming with Python,Harvard,Harvard,Free,https://cs50.harvard.edu/python/
+1,Programming foundations,Beginner,Course,CS50 SQL: Introduction to Databases with SQL,Harvard,Harvard,Free,https://cs50.harvard.edu/sql/
+1,Programming foundations,Beginner,Course,CS50 Web Programming with Python and JavaScript,Harvard,Harvard,Free,https://cs50.harvard.edu/web/
+1,Programming foundations,Beginner,Course,Code in Place (based on CS106A),Stanford,Stanford,Free,https://codeinplace.stanford.edu/
+1,Programming foundations,Beginner,Course,The Missing Semester of Your CS Education,MIT,MIT,Free,https://missing.csail.mit.edu/
+1,Programming foundations,Beginner,Video,CS50 lectures,Harvard · YouTube channel,Harvard,Free,https://www.youtube.com/@cs50
+1,Programming foundations,Beginner,Docs,The Python Tutorial,python.org,,Free,https://docs.python.org/3/tutorial/
+1,Programming foundations,Beginner,Docs,Learn Git Branching,Interactive,,Free,https://learngitbranching.js.org/
+1,Programming foundations,Beginner,Docs,SQLBolt,Interactive SQL lessons,,Free,https://sqlbolt.com/
+1,Programming foundations,Beginner,Video,Learn Python – Full Course for Beginners,freeCodeCamp,,Free,https://www.youtube.com/watch?v=rfscVS0vtbw
+1,Programming foundations,Beginner,Video,Git and GitHub for Beginners – Crash Course,freeCodeCamp,,Free,https://www.youtube.com/watch?v=RGOj5yH7evk
+1,Programming foundations,Beginner,Video,SQL Tutorial – Full Database Course for Beginners,freeCodeCamp,,Free,https://www.youtube.com/watch?v=HXV3zeQKqGY
+1,Programming foundations,Beginner,Video,Corey Schafer's Python tutorials,YouTube channel,,Free,https://www.youtube.com/@coreyms
+2,Math for machine learning,Beginner,Course,CS109: Probability for Computer Scientists,Stanford,Stanford,Free,https://web.stanford.edu/class/cs109/
+2,Math for machine learning,Beginner,Video,Statistics 110: Probability (Joe Blitzstein),Harvard · YouTube,Harvard,Free,https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo
+2,Math for machine learning,Beginner,Course,18.06 Linear Algebra (Gilbert Strang),MIT OpenCourseWare,MIT,Free,https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+2,Math for machine learning,Beginner,Book,Mathematics for Machine Learning,"Deisenroth, Faisal, Ong",,Free PDF,https://mml-book.github.io/
+2,Math for machine learning,Beginner,Course,Statistics and Probability,Khan Academy,,Free,https://www.khanacademy.org/math/statistics-probability
+2,Math for machine learning,Beginner,Video,Essence of Linear Algebra,3Blue1Brown,,Free,https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+2,Math for machine learning,Beginner,Video,Essence of Calculus,3Blue1Brown,,Free,https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
+2,Math for machine learning,Beginner,Video,Statistics Fundamentals,StatQuest,,Free,https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9
+3,Data and classical machine learning,Intermediate,Course,CS229: Machine Learning,Stanford,Stanford,Free,https://cs229.stanford.edu/
+3,Data and classical machine learning,Intermediate,Video,CS229: Machine Learning (Spring 2022),Stanford Online,Stanford,Free,https://www.youtube.com/playlist?list=PLoROMvodv4rNyWOpJg_Yh4NSqI4Z4vOYy
+3,Data and classical machine learning,Intermediate,Video,"CS229: Machine Learning (Summer 2019, Anand Avati)",Stanford Online,Stanford,Free,https://www.youtube.com/playlist?list=PLoROMvodv4rNH7qL6-efu_q2_bPuy0adh
+3,Data and classical machine learning,Intermediate,Course,CS221: Artificial Intelligence – Principles and Techniques,Stanford,Stanford,Free,https://stanford-cs221.github.io/autumn2023/
+3,Data and classical machine learning,Intermediate,Video,CS221 lectures (Autumn 2021),Stanford Online,Stanford,Free,https://www.youtube.com/playlist?list=PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2
+3,Data and classical machine learning,Intermediate,Course,CS50 AI: Introduction to AI with Python,Harvard,Harvard,Free,https://cs50.harvard.edu/ai/
+3,Data and classical machine learning,Intermediate,Video,CS50 AI lectures,Harvard · YouTube,Harvard,Free,https://www.youtube.com/playlist?list=PLhQjrBD2T381PopUTYtMSstgk-hsTGkVm
+3,Data and classical machine learning,Intermediate,Course,CS109A: Introduction to Data Science,Harvard IACS,Harvard,Free,https://harvard-iacs.github.io/2019-CS109A/
+3,Data and classical machine learning,Intermediate,Course,Professional Certificate in Data Science,HarvardX · edX,Harvard,Free to audit,https://www.edx.org/certificates/professional-certificate/harvardx-data-science
+3,Data and classical machine learning,Intermediate,Course,Machine Learning Specialization,Stanford & DeepLearning.AI · Coursera,Stanford,Free to audit,https://www.coursera.org/specializations/machine-learning-introduction
+3,Data and classical machine learning,Intermediate,Course,Machine Learning Crash Course,Google,,Free,https://developers.google.com/machine-learning/crash-course
+3,Data and classical machine learning,Intermediate,Course,Kaggle Learn micro-courses,Kaggle,,Free,https://www.kaggle.com/learn
+3,Data and classical machine learning,Intermediate,Docs,scikit-learn User Guide,scikit-learn,,Free,https://scikit-learn.org/stable/user_guide.html
+3,Data and classical machine learning,Intermediate,Video,Machine Learning playlist,StatQuest,,Free,https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF
+3,Data and classical machine learning,Intermediate,Video,Machine Learning for Everybody – Full Course,freeCodeCamp,,Free,https://www.youtube.com/watch?v=i_LwzRVP7bg
+4,Deep learning,Intermediate,Course,CS230: Deep Learning,Stanford,Stanford,Free,https://cs230.stanford.edu/
+4,Deep learning,Intermediate,Video,"CS230: Deep Learning (Autumn 2018, Andrew Ng)",Stanford Online,Stanford,Free,https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb
+4,Deep learning,Intermediate,Course,CS231n: Deep Learning for Computer Vision,Stanford,Stanford,Free,https://cs231n.stanford.edu/
+4,Deep learning,Intermediate,Video,CS231n lectures (Spring 2017),Stanford School of Engineering,Stanford,Free,https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv
+4,Deep learning,Intermediate,Course,Deep Learning Specialization,DeepLearning.AI · Coursera,,Free to audit,https://www.coursera.org/specializations/deep-learning
+4,Deep learning,Intermediate,Course,6.S191: Introduction to Deep Learning,MIT,MIT,Free,https://introtodeeplearning.com/
+4,Deep learning,Intermediate,Video,6.S191 lectures,MIT · YouTube,MIT,Free,https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI
+4,Deep learning,Intermediate,Course,Practical Deep Learning for Coders,fast.ai,,Free,https://course.fast.ai/
+4,Deep learning,Intermediate,Book,Dive into Deep Learning,d2l.ai,,Free,https://d2l.ai/
+4,Deep learning,Intermediate,Docs,Learn PyTorch for Deep Learning,Daniel Bourke,,Free,https://www.learnpytorch.io/
+4,Deep learning,Intermediate,Docs,PyTorch Tutorials,pytorch.org,,Free,https://pytorch.org/tutorials/
+4,Deep learning,Intermediate,Video,Neural Networks series,3Blue1Brown,,Free,https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi
+4,Deep learning,Intermediate,Video,Building micrograd: intro to neural nets and backprop,Andrej Karpathy,,Free,https://www.youtube.com/watch?v=VMj-3S1tku0
+4,Deep learning,Intermediate,Video,Neural Networks: Zero to Hero,Andrej Karpathy,,Free,https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ
+4,Deep learning,Intermediate,Video,PyTorch for Deep Learning – Full Course,freeCodeCamp,,Free,https://www.youtube.com/watch?v=V_xro1bcAuA
+5,LLMs and transformers,Intermediate,Course,CS224n: NLP with Deep Learning,Stanford,Stanford,Free,https://web.stanford.edu/class/cs224n/
+5,LLMs and transformers,Intermediate,Video,CS224n lectures (Winter 2021),Stanford Online,Stanford,Free,https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ
+5,LLMs and transformers,Intermediate,Course,CS25: Transformers United,Stanford,Stanford,Free,https://web.stanford.edu/class/cs25/
+5,LLMs and transformers,Intermediate,Video,CS25: Transformers United lectures,Stanford Online,Stanford,Free,https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM
+5,LLMs and transformers,Intermediate,Course,CS324: Large Language Models,Stanford,Stanford,Free,https://stanford-cs324.github.io/winter2022/
+5,LLMs and transformers,Intermediate,Course,CS224U: Natural Language Understanding,Stanford,Stanford,Free,https://web.stanford.edu/class/cs224u/
+5,LLMs and transformers,Intermediate,Video,XCS224U: Natural Language Understanding (2023),Stanford Online,Stanford,Free,https://www.youtube.com/playlist?list=PLoROMvodv4rOwvldxftJTmoR3kRcWkJBp
+5,LLMs and transformers,Intermediate,Docs,The Illustrated Transformer,Jay Alammar,,Free,https://jalammar.github.io/illustrated-transformer/
+5,LLMs and transformers,Intermediate,Course,LLM Course,Hugging Face,,Free,https://huggingface.co/learn/llm-course
+5,LLMs and transformers,Intermediate,Docs,Attention Is All You Need,Vaswani et al. · arXiv,,Free,https://arxiv.org/abs/1706.03762
+5,LLMs and transformers,Intermediate,Docs,Prompt Engineering Guide,DAIR.AI,,Free,https://www.promptingguide.ai/
+5,LLMs and transformers,Intermediate,Docs,nanoGPT,Andrej Karpathy · GitHub,,Free,https://github.com/karpathy/nanoGPT
+5,LLMs and transformers,Intermediate,Video,Large Language Models explained briefly,3Blue1Brown,,Free,https://www.youtube.com/watch?v=LPZh9BOjkQs
+5,LLMs and transformers,Intermediate,Video,"Transformers, the tech behind LLMs",3Blue1Brown,,Free,https://www.youtube.com/watch?v=wjZofJX0v4M
+5,LLMs and transformers,Intermediate,Video,"Attention in transformers, step by step",3Blue1Brown,,Free,https://www.youtube.com/watch?v=eMlx5fFNoYc
+5,LLMs and transformers,Intermediate,Video,Intro to Large Language Models,Andrej Karpathy,,Free,https://www.youtube.com/watch?v=zjkBMFhNj_g
+5,LLMs and transformers,Intermediate,Video,Deep Dive into LLMs like ChatGPT,Andrej Karpathy,,Free,https://www.youtube.com/watch?v=7xTGNNLPyMI
+5,LLMs and transformers,Intermediate,Video,"Let's build GPT: from scratch, in code",Andrej Karpathy,,Free,https://www.youtube.com/watch?v=kCc8FmEb1nY
+5,LLMs and transformers,Intermediate,Video,Let's build the GPT Tokenizer,Andrej Karpathy,,Free,https://www.youtube.com/watch?v=zduSFxRajkE
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,Claude documentation,Anthropic,,Free,https://docs.claude.com/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Course,"Anthropic courses (prompting, tool use, API)",Anthropic · GitHub,,Free,https://github.com/anthropics/courses
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,Building effective agents,Anthropic Engineering,,Free,https://www.anthropic.com/engineering/building-effective-agents
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,OpenAI Cookbook,OpenAI,,Free,https://cookbook.openai.com/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,Model Context Protocol,modelcontextprotocol.io,,Free,https://modelcontextprotocol.io/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Course,AI Agents Course,Hugging Face,,Free,https://huggingface.co/learn/agents-course
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Course,"Short courses on RAG, agents and evals",DeepLearning.AI,,Free,https://www.deeplearning.ai/short-courses/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Course,LLM Zoomcamp,DataTalks.Club · GitHub,,Free,https://github.com/DataTalksClub/llm-zoomcamp
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,LangGraph,LangChain,,Free,https://langchain-ai.github.io/langgraph/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,LlamaIndex,LlamaIndex,,Free,https://docs.llamaindex.ai/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,Pydantic,pydantic.dev,,Free,https://docs.pydantic.dev/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,Your AI product needs evals,Hamel Husain,,Free,https://hamel.dev/blog/posts/evals/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Docs,Ragas: RAG evaluation,Ragas,,Free,https://docs.ragas.io/
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Video,What is Retrieval-Augmented Generation (RAG)?,IBM Technology,,Free,https://www.youtube.com/watch?v=T-D1OfcDW1M
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Video,Learn RAG From Scratch,freeCodeCamp · LangChain,,Free,https://www.youtube.com/watch?v=sVcwVQRHIc8
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Video,How I use LLMs,Andrej Karpathy,,Free,https://www.youtube.com/watch?v=EWvNQjAaOHw
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Video,DeepLearning.AI channel,YouTube channel,,Free,https://www.youtube.com/@Deeplearningai
+6,"Building with LLMs: RAG, tools and agents",Intermediate,Video,Anthropic channel,YouTube channel,,Free,https://www.youtube.com/@anthropic-ai
+7,"Production, LLMOps and MLOps",Advanced,Course,CS329S: Machine Learning Systems Design,Stanford,Stanford,Free,https://stanford-cs329s.github.io/
+7,"Production, LLMOps and MLOps",Advanced,Course,CS246: Mining Massive Data Sets,Stanford,Stanford,Free,https://web.stanford.edu/class/cs246/
+7,"Production, LLMOps and MLOps",Advanced,Book,Machine Learning Systems (CS249r textbook),Harvard · Vijay Janapa Reddi,Harvard,Free,https://mlsysbook.ai/
+7,"Production, LLMOps and MLOps",Advanced,Course,Professional Certificate in Tiny Machine Learning,HarvardX · edX,Harvard,Free to audit,https://www.edx.org/certificates/professional-certificate/harvardx-tiny-machine-learning
+7,"Production, LLMOps and MLOps",Advanced,Docs,FastAPI Tutorial,fastapi.tiangolo.com,,Free,https://fastapi.tiangolo.com/tutorial/
+7,"Production, LLMOps and MLOps",Advanced,Docs,Docker: Get started,Docker,,Free,https://docs.docker.com/get-started/
+7,"Production, LLMOps and MLOps",Advanced,Course,Made With ML,Goku Mohandas,,Free,https://madewithml.com/
+7,"Production, LLMOps and MLOps",Advanced,Course,MLOps Zoomcamp,DataTalks.Club · GitHub,,Free,https://github.com/DataTalksClub/mlops-zoomcamp
+7,"Production, LLMOps and MLOps",Advanced,Course,Full Stack Deep Learning,FSDL,,Free,https://fullstackdeeplearning.com/
+7,"Production, LLMOps and MLOps",Advanced,Docs,vLLM documentation,vLLM,,Free,https://docs.vllm.ai/
+7,"Production, LLMOps and MLOps",Advanced,Docs,OpenAI Evals,OpenAI · GitHub,,Free,https://github.com/openai/evals
+7,"Production, LLMOps and MLOps",Advanced,Book,Designing ML Systems / AI Engineering,Chip Huyen,,Paid,https://huyenchip.com/books/
+8,Advanced specialisation,Advanced,Course,CS336: Language Modeling from Scratch,Stanford,Stanford,Free,https://stanford-cs336.github.io/
+8,Advanced specialisation,Advanced,Video,CS336 lectures (2025),Stanford Online,Stanford,Free,https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_
+8,Advanced specialisation,Advanced,Course,CS234: Reinforcement Learning,Stanford,Stanford,Free,https://web.stanford.edu/class/cs234/
+8,Advanced specialisation,Advanced,Course,CS236: Deep Generative Models,Stanford,Stanford,Free,https://deepgenerativemodels.github.io/
+8,Advanced specialisation,Advanced,Course,CS224W: Machine Learning with Graphs,Stanford,Stanford,Free,https://web.stanford.edu/class/cs224w/
+8,Advanced specialisation,Advanced,Course,CS197: AI Research Experiences,Harvard,Harvard,Free,https://www.cs197.seas.harvard.edu/
+8,Advanced specialisation,Advanced,Docs,PEFT documentation,Hugging Face,,Free,https://huggingface.co/docs/peft
+8,Advanced specialisation,Advanced,Docs,Lil'Log research blog,Lilian Weng,,Free,https://lilianweng.github.io/
+8,Advanced specialisation,Advanced,Docs,Kaggle competitions,Kaggle,,Free,https://www.kaggle.com/competitions
+8,Advanced specialisation,Advanced,Video,Let's reproduce GPT-2 (124M),Andrej Karpathy,,Free,https://www.youtube.com/watch?v=l8pRSuU81PU
+8,Advanced specialisation,Advanced,Video,How DeepSeek Rewrote the Transformer (MLA),Welch Labs,,Free,https://www.youtube.com/watch?v=0VLAoVGf_74
+8,Advanced specialisation,Advanced,Video,Stanford Online lectures,YouTube channel,Stanford,Free,https://www.youtube.com/@stanfordonline

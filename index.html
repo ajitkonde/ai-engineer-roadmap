@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Engineer Roadmap</title>
+<meta name="description" content="A step-by-step path from your first line of Python to shipping and fine-tuning LLM systems in production, with Stanford, Harvard and MIT courses for each topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+</style>
+<style>
+/* Layout: summary tiles + phase progress strip, sticky filters, one two-column block per phase, then project ideas grid, level table and downloads. */
+:root{
+  --bg:#F4F6FA; --surface:#FFFFFF; --sunk:#EBEFF5; --ink:#131A2B; --muted:#586379; --line:#DCE2EB;
+  --accent:#3046C5; --accent-soft:#E5E9FC; --on-accent:#FFFFFF;
+  --beg:#1D7653; --beg-soft:#E2F3EA; --int:#A35F00; --int-soft:#FBEFDC; --adv:#9C3466; --adv-soft:#F8E4EE;
+  --uni:#8C1D2C; --uni-soft:#F6E3E5;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E121B; --surface:#161C29; --sunk:#1B2232; --ink:#E5E9F1; --muted:#9AA4B8; --line:#283043;
+  --accent:#8F9EFF; --accent-soft:#1F2748; --on-accent:#0E121B;
+  --beg:#56C996; --beg-soft:#14302A; --int:#F0AA4C; --int-soft:#33270F; --adv:#EF86B6; --adv-soft:#3A1A2B;
+  --uni:#F08A96; --uni-soft:#3A1C22;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0E121B; --surface:#161C29; --sunk:#1B2232; --ink:#E5E9F1; --muted:#9AA4B8; --line:#283043;
+  --accent:#8F9EFF; --accent-soft:#1F2748; --on-accent:#0E121B;
+  --beg:#56C996; --beg-soft:#14302A; --int:#F0AA4C; --int-soft:#33270F; --adv:#EF86B6; --adv-soft:#3A1A2B;
+  --uni:#F08A96; --uni-soft:#3A1C22;
+  color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:15px; line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
+.wrap{max-width:1180px; margin:0 auto; padding-block:28px 64px; display:flex; flex-direction:column; gap:28px}
+a{color:var(--accent); text-underline-offset:2px}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+.eyebrow{font-family:var(--f-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header */
+header{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 32px}
+header .intro{max-width:66ch; display:flex; flex-direction:column; gap:8px}
+h1{font-size:clamp(30px, 4.4vw, 46px); line-height:1.05; font-weight:700}
+header p{margin:0; color:var(--muted)}
+.hside{display:flex; flex-direction:column; gap:10px; align-items:flex-end}
+.path{font-family:var(--f-mono); font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.path b{color:var(--ink); font-weight:500}
+
+/* Summary */
+.summary{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px}
+.tile{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.tile .val{font-family:var(--f-display); font-size:30px; font-weight:700; line-height:1.1}
+.tile .sub{color:var(--muted); font-size:13px}
+.tile.lead{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.tile.lead .eyebrow, .tile.lead .sub{color:inherit; opacity:.85}
+.bar{height:6px; border-radius:99px; background:color-mix(in srgb, currentColor 22%, transparent); overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:currentColor; border-radius:inherit; transition:width .4s ease}
+
+.strip{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:12px}
+.strip-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline}
+.strip-head h2{font-size:17px}
+.segs{display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:6px}
+.seg{display:flex; flex-direction:column; gap:6px; min-width:0; text-decoration:none; color:var(--ink)}
+.seg .track{height:28px; border-radius:6px; background:var(--sunk); position:relative; overflow:hidden; border:1px solid var(--line)}
+.seg .track i{position:absolute; inset:0 auto 0 0; width:0; background:var(--lvl); opacity:.9; transition:width .4s ease}
+.seg .lbl{font-size:12px; line-height:1.3; color:var(--muted); overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+.seg .lbl b{font-family:var(--f-mono); font-weight:500; color:var(--ink); margin-right:4px}
+.seg.current .track{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+
+/* Controls */
+.controls{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); padding-block:10px; margin-block:-10px; display:flex; flex-direction:column; gap:10px; border-bottom:1px solid var(--line)}
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row .grow{flex:1 1 220px; min-width:0}
+.search, .field{width:100%; font:inherit; font-size:14px; padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+.group{display:flex; flex-wrap:wrap; gap:4px; align-items:center}
+.group .eyebrow{margin-right:4px}
+.chip{font:inherit; font-size:13px; padding:5px 11px; border-radius:99px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.navlinks{display:flex; gap:4px; overflow-x:auto; scrollbar-width:thin; padding-bottom:2px}
+.navlinks a{flex:0 0 auto; font-size:12.5px; text-decoration:none; color:var(--muted); padding:4px 10px; border-radius:6px; white-space:nowrap}
+.navlinks a:hover{background:var(--sunk); color:var(--ink)}
+.navlinks a b{font-family:var(--f-mono); font-weight:500; color:var(--ink); margin-right:4px}
+
+/* Phase */
+.phases{display:flex; flex-direction:column; gap:20px}
+.phase, #ideas, #downloads{scroll-margin-top:140px}
+.phase{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.phase-head{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:18px 20px; border-bottom:1px solid var(--line)}
+.pnum{font-family:var(--f-mono); font-size:13px; width:42px; height:42px; border-radius:10px; display:grid; place-items:center; background:var(--lvl-soft); color:var(--lvl); font-weight:500; grid-row:span 2}
+.phase-head h2{font-size:21px; font-weight:700}
+.meta{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; color:var(--muted); font-size:13px}
+.lvl{font-family:var(--f-mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; padding:2px 8px; border-radius:99px; background:var(--lvl-soft); color:var(--lvl); white-space:nowrap}
+.pprog{grid-row:span 2; text-align:right; display:flex; flex-direction:column; gap:6px; align-items:flex-end; min-width:96px}
+.pprog .val{font-family:var(--f-display); font-size:20px; font-weight:700}
+.pprog .bar{width:96px; color:var(--lvl)}
+.why{grid-column:2 / 3; margin:0; color:var(--muted); font-size:14px; max-width:75ch}
+.toggle{font:inherit; font-size:12.5px; color:var(--muted); background:none; border:0; cursor:pointer; padding:2px 0; text-decoration:underline; text-underline-offset:2px}
+
+.phase-body{display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr)}
+.phase-body > section{padding:18px 20px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.phase-body > section + section{border-left:1px solid var(--line)}
+h3{font-size:14.5px; font-weight:700; display:flex; justify-content:space-between; gap:8px; align-items:baseline}
+h3 .eyebrow{font-weight:400}
+
+.checks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.checks label{display:grid; grid-template-columns:20px minmax(0,1fr); gap:10px; align-items:start; padding:6px 8px; margin-inline:-8px; border-radius:8px; cursor:pointer}
+.checks label:hover{background:var(--sunk)}
+.checks input{width:16px; height:16px; margin:3px 0 0; accent-color:var(--lvl)}
+.checks .t{font-weight:500}
+.checks .d{display:block; color:var(--muted); font-size:13px; font-weight:400}
+.checks input:checked + span .t{text-decoration:line-through; text-decoration-color:var(--muted); color:var(--muted)}
+.project{background:var(--lvl-soft); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:4px}
+.project .checks label:hover{background:color-mix(in srgb, var(--surface) 50%, transparent)}
+
+.res{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.res li{display:grid; grid-template-columns:76px minmax(0,1fr) auto; gap:10px; align-items:baseline; padding:8px 0; border-top:1px solid var(--line)}
+.res li:first-child{border-top:0}
+.type{font-family:var(--f-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); border:1px solid var(--line); border-radius:5px; padding:1px 6px; justify-self:start}
+.type.video{color:var(--adv); border-color:color-mix(in srgb, var(--adv) 40%, transparent)}
+.type.course{color:var(--accent); border-color:color-mix(in srgb, var(--accent) 40%, transparent)}
+.res a{font-weight:500; text-decoration:none; color:var(--ink)}
+.res a:hover{color:var(--accent); text-decoration:underline}
+.res .by{display:block; color:var(--muted); font-size:12.5px}
+.org{display:inline-block; font-family:var(--f-mono); font-size:10px; text-transform:uppercase; letter-spacing:.06em; padding:0 6px; border-radius:4px; background:var(--uni-soft); color:var(--uni); margin-left:6px; vertical-align:2px}
+.cost{font-family:var(--f-mono); font-size:11px; color:var(--muted); white-space:nowrap}
+.cost.free{color:var(--beg)}
+.empty{color:var(--muted); font-size:13px; margin:0}
+.phase.collapsed .phase-body{display:none}
+.phase.collapsed .phase-head{border-bottom:0}
+
+/* Panels */
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:14px; min-width:0}
+.panel h2{font-size:22px}
+.panel-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 20px; align-items:flex-end}
+.panel-head p{margin:4px 0 0; color:var(--muted); max-width:70ch}
+.two{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:20px}
+
+/* Ideas */
+.ideas{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
+.idea{border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; min-width:0; background:var(--surface)}
+.idea[data-status="done"]{background:var(--beg-soft); border-color:transparent}
+.idea[data-status="building"]{border-color:var(--int)}
+.idea .top{display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap}
+.idea .ph{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.idea h3{font-size:16px; display:block}
+.idea p{margin:0; font-size:13.5px; color:var(--muted)}
+.idea .stretch{font-size:13px; color:var(--ink)}
+.idea .stretch b{font-family:var(--f-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:500; margin-right:4px}
+.tags{display:flex; flex-wrap:wrap; gap:4px}
+.tags span{font-size:11.5px; padding:1px 7px; border-radius:5px; background:var(--sunk); color:var(--muted)}
+.idea .foot2{display:flex; justify-content:space-between; gap:8px; align-items:center; margin-top:auto; padding-top:4px; flex-wrap:wrap}
+.status{font:inherit; font-size:12.5px; padding:4px 10px; border-radius:99px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.status[data-s="want"]{border-color:var(--accent); color:var(--accent)}
+.status[data-s="building"]{border-color:var(--int); color:var(--int)}
+.status[data-s="done"]{background:var(--beg); border-color:var(--beg); color:var(--surface)}
+.linkbtn{font:inherit; font-size:12.5px; background:none; border:0; color:var(--muted); cursor:pointer; text-decoration:underline; padding:0}
+.addform{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto; gap:8px; align-items:end; background:var(--sunk); border-radius:12px; padding:14px}
+.addform label{display:flex; flex-direction:column; gap:4px; font-size:12.5px; color:var(--muted); min-width:0}
+.addform .wide{grid-column:1 / -2}
+textarea.field{resize:vertical; min-height:40px}
+.btn{font:inherit; font-size:13px; padding:7px 13px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.btn.warn{border-color:var(--adv); color:var(--adv)}
+.oss{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 20px}
+.oss li{padding:7px 0; border-top:1px solid var(--line); min-width:0}
+.oss a{font-weight:500; text-decoration:none; color:var(--ink)}
+.oss a:hover{color:var(--accent); text-decoration:underline}
+.oss span{display:block; font-size:12.5px; color:var(--muted)}
+
+/* Table / tips */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:560px}
+th,td{text-align:left; vertical-align:top; padding:9px 10px; border-top:1px solid var(--line)}
+th{font-family:var(--f-mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:500; border-top:0}
+td:first-child{font-weight:600; white-space:nowrap}
+.tips{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px}
+.tips li::marker{color:var(--accent)}
+
+/* Downloads */
+.dls{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px}
+.dl{font:inherit; text-align:left; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); padding:14px; cursor:pointer; display:flex; flex-direction:column; gap:4px; min-width:0}
+.dl:hover{border-color:var(--accent); background:var(--accent-soft)}
+.dl b{font-family:var(--f-display); font-size:16px}
+.dl span{font-size:12.5px; color:var(--muted)}
+.dl .ext{font-family:var(--f-mono); font-size:11px; color:var(--accent)}
+.toast{font-size:13px; color:var(--muted); min-height:1.4em; margin:0}
+.foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; color:var(--muted); font-size:13px; align-items:center}
+
+@media (max-width: 1020px){
+  .summary{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .ideas{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .dls{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 860px){
+  .summary{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .segs{grid-template-columns:repeat(4, minmax(0,1fr))}
+  .phase-body{grid-template-columns:minmax(0,1fr)}
+  .phase-body > section + section{border-left:0; border-top:1px solid var(--line)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .addform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .addform .wide, .addform .titlef{grid-column:1 / -1}
+}
+@media (max-width: 560px){
+  .phase-head{grid-template-columns:auto minmax(0,1fr)}
+  .pprog{grid-column:1 / -1; grid-row:auto; flex-direction:row; align-items:center; justify-content:space-between; min-width:0}
+  .pprog .bar{flex:1; width:auto}
+  .why{grid-column:1 / -1}
+  .pnum{grid-row:auto}
+  .res li{grid-template-columns:minmax(0,1fr) auto}
+  .res li .type{grid-column:1 / -1}
+  .tile .val{font-size:24px}
+  .controls{position:static; margin-block:0}
+  .ideas, .dls, .oss{grid-template-columns:minmax(0,1fr)}
+  .hside{align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="intro">
+      <span class="eyebrow">Beginner → Advanced · 8 phases</span>
+      <h1>AI Engineer Roadmap</h1>
+      <p>A step-by-step path from your first line of Python to shipping and fine-tuning LLM systems in production, with Stanford, Harvard and MIT courses for each topic. Tick off skills and projects as you go; your progress is saved in this browser.</p>
+    </div>
+    <div class="hside">
+      <div class="path"><span>Pace</span><b>10–15 h / week</b><span>·</span><span>Total</span><b class="num" id="totalWeeks"></b></div>
+      <a class="btn primary" href="#downloads" style="text-decoration:none">Download roadmap</a>
+    </div>
+  </header>
+
+  <div class="summary" aria-live="polite">
+    <div class="tile lead">
+      <span class="eyebrow">Overall progress</span>
+      <span class="val num" id="kPct">0%</span>
+      <div class="bar"><i id="kBar"></i></div>
+      <span class="sub num" id="kPctSub"></span>
+    </div>
+    <div class="tile">
+      <span class="eyebrow">Current phase</span>
+      <span class="val num" id="kPhase">1 / 8</span>
+      <span class="sub" id="kPhaseName"></span>
+    </div>
+    <div class="tile">
+      <span class="eyebrow">Projects shipped</span>
+      <span class="val num" id="kProj">0</span>
+      <span class="sub">Milestones plus project ideas marked done</span>
+    </div>
+    <div class="tile">
+      <span class="eyebrow">University courses</span>
+      <span class="val num" id="kUni">0</span>
+      <span class="sub num" id="kUniSub"></span>
+    </div>
+    <div class="tile">
+      <span class="eyebrow">Time left at your pace</span>
+      <span class="val num" id="kWeeks">—</span>
+      <span class="sub">Estimated from unticked items</span>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="strip-head">
+      <h2>Progress by phase</h2>
+      <span class="eyebrow">Green beginner · Amber intermediate · Rose advanced</span>
+    </div>
+    <div class="segs" id="segs"></div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <div class="grow"><input id="q" class="search" type="search" placeholder="Search skills and resources, e.g. RAG, PyTorch, Stanford" aria-label="Search skills and resources"></div>
+      <div class="group" role="group" aria-label="Level">
+        <span class="eyebrow">Level</span>
+        <button class="chip" data-level="all" aria-pressed="true">All</button>
+        <button class="chip" data-level="beg" aria-pressed="false">Beginner</button>
+        <button class="chip" data-level="int" aria-pressed="false">Intermediate</button>
+        <button class="chip" data-level="adv" aria-pressed="false">Advanced</button>
+      </div>
+      <div class="group" role="group" aria-label="Resource type">
+        <span class="eyebrow">Show</span>
+        <button class="chip" data-type="all" aria-pressed="true">All</button>
+        <button class="chip" data-type="uni" aria-pressed="false">Stanford · Harvard · MIT</button>
+        <button class="chip" data-type="course" aria-pressed="false">Courses</button>
+        <button class="chip" data-type="video" aria-pressed="false">Videos</button>
+        <button class="chip" data-type="docs" aria-pressed="false">Docs & sites</button>
+        <button class="chip" data-type="book" aria-pressed="false">Books</button>
+      </div>
+    </div>
+    <nav class="navlinks" id="nav" aria-label="Jump to section"></nav>
+  </div>
+
+  <div class="phases" id="phases"></div>
+  <p class="empty" id="noMatch" hidden>Nothing matches that search. Try a broader word, or clear the filters.</p>
+
+  <section class="panel" id="ideas" aria-labelledby="ideasH">
+    <div class="panel-head">
+      <div>
+        <h2 id="ideasH">Project ideas</h2>
+        <p>Build these alongside the phases, or use them as a starting point for your own. Click the status button to move an idea from Want to try, to Building, to Done.</p>
+      </div>
+      <div class="group" role="group" aria-label="Project level">
+        <button class="chip" data-ilevel="all" aria-pressed="true">All</button>
+        <button class="chip" data-ilevel="beg" aria-pressed="false">Beginner</button>
+        <button class="chip" data-ilevel="int" aria-pressed="false">Intermediate</button>
+        <button class="chip" data-ilevel="adv" aria-pressed="false">Advanced</button>
+        <button class="chip" data-ilevel="mine" aria-pressed="false">My ideas</button>
+      </div>
+    </div>
+    <div class="ideas" id="ideaGrid"></div>
+
+    <form class="addform" id="addForm" autocomplete="off">
+      <label class="titlef">Your own project idea
+        <input class="field" id="ideaTitle" maxlength="120" placeholder="e.g. Chrome extension that summarises product reviews" required>
+      </label>
+      <label>Level
+        <select class="field" id="ideaLevel"><option value="beg">Beginner</option><option value="int" selected>Intermediate</option><option value="adv">Advanced</option></select>
+      </label>
+      <label>Phase
+        <select class="field" id="ideaPhase"></select>
+      </label>
+      <button class="btn primary" type="submit">Add idea</button>
+      <label class="wide">Notes (optional)
+        <textarea class="field" id="ideaNotes" maxlength="400" rows="2" placeholder="What it does, the data it needs, what you want to learn from it"></textarea>
+      </label>
+    </form>
+
+    <div>
+      <h3 style="margin-bottom:8px">Open-source projects worth reading</h3>
+      <ul class="oss" id="oss"></ul>
+    </div>
+  </section>
+
+  <div class="two">
+    <div class="panel">
+      <h2>What each level can do</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Level</th><th>You can…</th><th>Proof to show</th></tr></thead>
+          <tbody>
+            <tr><td><span class="lvl" style="--lvl:var(--beg);--lvl-soft:var(--beg-soft)">Beginner</span></td><td>Write clean Python, use Git, query data with SQL, call an LLM API, explain vectors, gradients and probability.</td><td>A small API-backed app and a gradient-descent notebook on GitHub.</td></tr>
+            <tr><td><span class="lvl" style="--lvl:var(--int);--lvl-soft:var(--int-soft)">Intermediate</span></td><td>Train and evaluate ML and deep learning models, explain how transformers work, build RAG apps and tool-using agents, write evals.</td><td>A Kaggle write-up, a fine-tuned vision model, a RAG app with a measured eval set.</td></tr>
+            <tr><td><span class="lvl" style="--lvl:var(--adv);--lvl-soft:var(--adv-soft)">Advanced</span></td><td>Ship LLM systems with monitoring, cost and latency budgets and guardrails; fine-tune open models; read and apply papers.</td><td>A deployed product with tracing and CI, a LoRA fine-tune with published results, open-source contributions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>How to study</h2>
+      <ol class="tips">
+        <li>Finish each phase with its project before moving on. Projects teach more than courses do.</li>
+        <li>Phases 1 and 2 can run in parallel: an hour of math alongside daily Python.</li>
+        <li>If your goal is building LLM apps at work, you can start Phase 6 after Phase 1 and come back to 2–5 for depth.</li>
+        <li>University courses go deeper but move fast. Pair a Stanford or Harvard lecture series with a hands-on course from the same phase.</li>
+        <li>Put every project on GitHub with a README that states the problem, the approach, and the measured result.</li>
+      </ol>
+      <p class="empty">More maps: <a href="https://roadmap.sh/ai-engineer" target="_blank" rel="noopener">roadmap.sh AI Engineer</a> · <a href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank" rel="noopener">Microsoft Generative AI for Beginners</a> · <a href="https://online.stanford.edu/free-courses" target="_blank" rel="noopener">Stanford free courses</a> · <a href="https://pll.harvard.edu/catalog/free" target="_blank" rel="noopener">Harvard free courses</a></p>
+    </div>
+  </div>
+
+  <section class="panel" id="downloads" aria-labelledby="dlH">
+    <div class="panel-head">
+      <div>
+        <h2 id="dlH">Download this roadmap</h2>
+        <p>Every download includes your current ticks, project statuses and your own project ideas.</p>
+      </div>
+    </div>
+    <div class="dls">
+      <button class="dl" data-dl="md"><span class="ext">.md</span><b>Full roadmap</b><span>Phases, skills as checkboxes, every link and project idea. Opens in Notion, Obsidian or GitHub.</span></button>
+      <button class="dl" data-dl="html"><span class="ext">.html</span><b>Offline copy</b><span>This dashboard as a single file you can open in any browser, with your progress.</span></button>
+      <button class="dl" data-dl="res"><span class="ext">.csv</span><b>All resources</b><span>Every course, video, site and book with phase, type, cost and university.</span></button>
+      <button class="dl" data-dl="ideas"><span class="ext">.csv</span><b>Project ideas</b><span>Suggested and your own ideas with level, phase and status.</span></button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+
+  <div class="foot">
+    <span>Links checked on 30 Nov 2026. Week estimates assume 10–15 hours of study a week.</span>
+    <button class="btn" id="reset">Reset my progress</button>
+  </div>
+</div>
+
+<script>
+const PRISTINE = "<!doctype html>\n" + document.documentElement.outerHTML;
+const LV = {beg:{name:"Beginner", c:"var(--beg)", s:"var(--beg-soft)"}, int:{name:"Intermediate", c:"var(--int)", s:"var(--int-soft)"}, adv:{name:"Advanced", c:"var(--adv)", s:"var(--adv-soft)"}};
+const TYPE_LABEL = {course:"Course", video:"Video", docs:"Docs", book:"Book"};
+
+/* resource: [type, title, by, url, cost, university?] */
+const PHASES = [
+{ id:"foundations", title:"Programming foundations", level:"beg", weeks:[6,8],
+  why:"Every AI system is software first. You need fluent Python, version control and data access before any model work.",
+  skills:[
+    ["Python fundamentals","Types, control flow, functions, modules, error handling"],
+    ["Object-oriented and idiomatic Python","Classes, dataclasses, comprehensions, type hints"],
+    ["Environments and packages","venv or uv, pip, requirements, project layout"],
+    ["Git and GitHub","Branches, pull requests, resolving conflicts"],
+    ["Command line basics","Navigating, piping, scripts, environment variables"],
+    ["SQL basics","SELECT, JOIN, GROUP BY, indexes"],
+    ["HTTP, REST APIs and JSON","Calling APIs with requests or httpx, auth headers"]],
+  project:["Build a CLI tool that pulls data from a public API, stores it in SQLite and prints a summary report"],
+  res:[
+    ["course","CS50x: Introduction to Computer Science","Harvard","https://cs50.harvard.edu/x/","Free","Harvard"],
+    ["course","CS50P: Introduction to Programming with Python","Harvard","https://cs50.harvard.edu/python/","Free","Harvard"],
+    ["course","CS50 SQL: Introduction to Databases with SQL","Harvard","https://cs50.harvard.edu/sql/","Free","Harvard"],
+    ["course","CS50 Web Programming with Python and JavaScript","Harvard","https://cs50.harvard.edu/web/","Free","Harvard"],
+    ["course","Code in Place (based on CS106A)","Stanford","https://codeinplace.stanford.edu/","Free","Stanford"],
+    ["course","The Missing Semester of Your CS Education","MIT","https://missing.csail.mit.edu/","Free","MIT"],
+    ["video","CS50 lectures","Harvard · YouTube channel","https://www.youtube.com/@cs50","Free","Harvard"],
+    ["docs","The Python Tutorial","python.org","https://docs.python.org/3/tutorial/","Free"],
+    ["docs","Learn Git Branching","Interactive","https://learngitbranching.js.org/","Free"],
+    ["docs","SQLBolt","Interactive SQL lessons","https://sqlbolt.com/","Free"],
+    ["video","Learn Python – Full Course for Beginners","freeCodeCamp","https://www.youtube.com/watch?v=rfscVS0vtbw","Free"],
+    ["video","Git and GitHub for Beginners – Crash Course","freeCodeCamp","https://www.youtube.com/watch?v=RGOj5yH7evk","Free"],
+    ["video","SQL Tutorial – Full Database Course for Beginners","freeCodeCamp","https://www.youtube.com/watch?v=HXV3zeQKqGY","Free"],
+    ["video","Corey Schafer's Python tutorials","YouTube channel","https://www.youtube.com/@coreyms","Free"]]},
+{ id:"math", title:"Math for machine learning", level:"beg", weeks:[6,8],
+  why:"Models are linear algebra plus calculus plus probability. Intuition here makes everything later click.",
+  skills:[
+    ["Linear algebra","Vectors, matrices, dot products, matrix multiplication, eigenvectors"],
+    ["Calculus","Derivatives, partial derivatives, gradients, chain rule"],
+    ["Probability","Random variables, distributions, conditional probability, Bayes' rule"],
+    ["Statistics","Mean, variance, sampling, confidence intervals, hypothesis tests"],
+    ["NumPy","Arrays, broadcasting, vectorised operations"]],
+  project:["Implement linear and logistic regression with gradient descent from scratch in NumPy, and plot the loss curve"],
+  res:[
+    ["course","CS109: Probability for Computer Scientists","Stanford","https://web.stanford.edu/class/cs109/","Free","Stanford"],
+    ["video","Statistics 110: Probability (Joe Blitzstein)","Harvard · YouTube","https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo","Free","Harvard"],
+    ["course","18.06 Linear Algebra (Gilbert Strang)","MIT OpenCourseWare","https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/","Free","MIT"],
+    ["book","Mathematics for Machine Learning","Deisenroth, Faisal, Ong","https://mml-book.github.io/","Free PDF"],
+    ["course","Statistics and Probability","Khan Academy","https://www.khanacademy.org/math/statistics-probability","Free"],
+    ["video","Essence of Linear Algebra","3Blue1Brown","https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab","Free"],
+    ["video","Essence of Calculus","3Blue1Brown","https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr","Free"],
+    ["video","Statistics Fundamentals","StatQuest","https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9","Free"]]},
+{ id:"ml", title:"Data and classical machine learning", level:"int", weeks:[8,10],
+  why:"Learn how models are trained, evaluated and fooled on tabular data. These habits carry straight into LLM evaluation.",
+  skills:[
+    ["pandas and data cleaning","Loading, joining, missing values, outliers"],
+    ["Data visualisation","matplotlib or seaborn, exploratory analysis"],
+    ["Supervised learning","Linear models, decision trees, random forests, gradient boosting"],
+    ["Unsupervised learning","k-means, PCA, dimensionality reduction"],
+    ["Model evaluation","Train/val/test splits, cross-validation, precision, recall, ROC-AUC"],
+    ["Feature engineering and leakage","Encoding, scaling, avoiding target leakage"],
+    ["Classic AI: search and reasoning","Search, constraint satisfaction, probabilistic reasoning"]],
+  project:["Enter a Kaggle competition end to end and publish a notebook explaining your features, validation and score"],
+  res:[
+    ["course","CS229: Machine Learning","Stanford","https://cs229.stanford.edu/","Free","Stanford"],
+    ["video","CS229: Machine Learning (Spring 2022)","Stanford Online","https://www.youtube.com/playlist?list=PLoROMvodv4rNyWOpJg_Yh4NSqI4Z4vOYy","Free","Stanford"],
+    ["video","CS229: Machine Learning (Summer 2019, Anand Avati)","Stanford Online","https://www.youtube.com/playlist?list=PLoROMvodv4rNH7qL6-efu_q2_bPuy0adh","Free","Stanford"],
+    ["course","CS221: Artificial Intelligence – Principles and Techniques","Stanford","https://stanford-cs221.github.io/autumn2023/","Free","Stanford"],
+    ["video","CS221 lectures (Autumn 2021)","Stanford Online","https://www.youtube.com/playlist?list=PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2","Free","Stanford"],
+    ["course","CS50 AI: Introduction to AI with Python","Harvard","https://cs50.harvard.edu/ai/","Free","Harvard"],
+    ["video","CS50 AI lectures","Harvard · YouTube","https://www.youtube.com/playlist?list=PLhQjrBD2T381PopUTYtMSstgk-hsTGkVm","Free","Harvard"],
+    ["course","CS109A: Introduction to Data Science","Harvard IACS","https://harvard-iacs.github.io/2019-CS109A/","Free","Harvard"],
+    ["course","Professional Certificate in Data Science","HarvardX · edX","https://www.edx.org/certificates/professional-certificate/harvardx-data-science","Free to audit","Harvard"],
+    ["course","Machine Learning Specialization","Stanford & DeepLearning.AI · Coursera","https://www.coursera.org/specializations/machine-learning-introduction","Free to audit","Stanford"],
+    ["course","Machine Learning Crash Course","Google","https://developers.google.com/machine-learning/crash-course","Free"],
+    ["course","Kaggle Learn micro-courses","Kaggle","https://www.kaggle.com/learn","Free"],
+    ["docs","scikit-learn User Guide","scikit-learn","https://scikit-learn.org/stable/user_guide.html","Free"],
+    ["video","Machine Learning playlist","StatQuest","https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF","Free"],
+    ["video","Machine Learning for Everybody – Full Course","freeCodeCamp","https://www.youtube.com/watch?v=i_LwzRVP7bg","Free"]]},
+{ id:"dl", title:"Deep learning", level:"int", weeks:[8,10],
+  why:"Neural networks, backpropagation and PyTorch are the machinery underneath every modern AI model.",
+  skills:[
+    ["Neural networks and backpropagation","Neurons, activations, loss functions, autograd"],
+    ["PyTorch","Tensors, modules, DataLoaders, training loops"],
+    ["Training well","Optimisers, learning-rate schedules, regularisation, GPUs"],
+    ["CNNs and computer vision","Convolutions, transfer learning"],
+    ["Sequence models","RNNs, LSTMs, and why attention replaced them"],
+    ["Embeddings","Representing words, images and items as vectors"]],
+  project:["Train an image classifier from scratch, then fine-tune a pretrained model and compare accuracy and training time"],
+  res:[
+    ["course","CS230: Deep Learning","Stanford","https://cs230.stanford.edu/","Free","Stanford"],
+    ["video","CS230: Deep Learning (Autumn 2018, Andrew Ng)","Stanford Online","https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb","Free","Stanford"],
+    ["course","CS231n: Deep Learning for Computer Vision","Stanford","https://cs231n.stanford.edu/","Free","Stanford"],
+    ["video","CS231n lectures (Spring 2017)","Stanford School of Engineering","https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv","Free","Stanford"],
+    ["course","Deep Learning Specialization","DeepLearning.AI · Coursera","https://www.coursera.org/specializations/deep-learning","Free to audit"],
+    ["course","6.S191: Introduction to Deep Learning","MIT","https://introtodeeplearning.com/","Free","MIT"],
+    ["video","6.S191 lectures","MIT · YouTube","https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI","Free","MIT"],
+    ["course","Practical Deep Learning for Coders","fast.ai","https://course.fast.ai/","Free"],
+    ["book","Dive into Deep Learning","d2l.ai","https://d2l.ai/","Free"],
+    ["docs","Learn PyTorch for Deep Learning","Daniel Bourke","https://www.learnpytorch.io/","Free"],
+    ["docs","PyTorch Tutorials","pytorch.org","https://pytorch.org/tutorials/","Free"],
+    ["video","Neural Networks series","3Blue1Brown","https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi","Free"],
+    ["video","Building micrograd: intro to neural nets and backprop","Andrej Karpathy","https://www.youtube.com/watch?v=VMj-3S1tku0","Free"],
+    ["video","Neural Networks: Zero to Hero","Andrej Karpathy","https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ","Free"],
+    ["video","PyTorch for Deep Learning – Full Course","freeCodeCamp","https://www.youtube.com/watch?v=V_xro1bcAuA","Free"]]},
+{ id:"llm", title:"LLMs and transformers", level:"int", weeks:[6,8],
+  why:"Understand what an LLM is doing inside, so you can reason about context, cost, failure modes and fine-tuning.",
+  skills:[
+    ["Tokenisation","BPE, token counts, why tokens drive cost and limits"],
+    ["Attention and the transformer","Self-attention, multi-head attention, positional encoding"],
+    ["How LLMs are trained","Pretraining, instruction tuning, RLHF and preference tuning"],
+    ["Sampling and decoding","Temperature, top-p, max tokens, stop sequences"],
+    ["Prompt engineering","System prompts, few-shot examples, chain of thought, structured prompts"],
+    ["Hugging Face ecosystem","transformers, datasets, model hub"]],
+  project:["Build a small GPT on a text corpus by following nanoGPT, and write up what each component does"],
+  res:[
+    ["course","CS224n: NLP with Deep Learning","Stanford","https://web.stanford.edu/class/cs224n/","Free","Stanford"],
+    ["video","CS224n lectures (Winter 2021)","Stanford Online","https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ","Free","Stanford"],
+    ["course","CS25: Transformers United","Stanford","https://web.stanford.edu/class/cs25/","Free","Stanford"],
+    ["video","CS25: Transformers United lectures","Stanford Online","https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM","Free","Stanford"],
+    ["course","CS324: Large Language Models","Stanford","https://stanford-cs324.github.io/winter2022/","Free","Stanford"],
+    ["course","CS224U: Natural Language Understanding","Stanford","https://web.stanford.edu/class/cs224u/","Free","Stanford"],
+    ["video","XCS224U: Natural Language Understanding (2023)","Stanford Online","https://www.youtube.com/playlist?list=PLoROMvodv4rOwvldxftJTmoR3kRcWkJBp","Free","Stanford"],
+    ["docs","The Illustrated Transformer","Jay Alammar","https://jalammar.github.io/illustrated-transformer/","Free"],
+    ["course","LLM Course","Hugging Face","https://huggingface.co/learn/llm-course","Free"],
+    ["docs","Attention Is All You Need","Vaswani et al. · arXiv","https://arxiv.org/abs/1706.03762","Free"],
+    ["docs","Prompt Engineering Guide","DAIR.AI","https://www.promptingguide.ai/","Free"],
+    ["docs","nanoGPT","Andrej Karpathy · GitHub","https://github.com/karpathy/nanoGPT","Free"],
+    ["video","Large Language Models explained briefly","3Blue1Brown","https://www.youtube.com/watch?v=LPZh9BOjkQs","Free"],
+    ["video","Transformers, the tech behind LLMs","3Blue1Brown","https://www.youtube.com/watch?v=wjZofJX0v4M","Free"],
+    ["video","Attention in transformers, step by step","3Blue1Brown","https://www.youtube.com/watch?v=eMlx5fFNoYc","Free"],
+    ["video","Intro to Large Language Models","Andrej Karpathy","https://www.youtube.com/watch?v=zjkBMFhNj_g","Free"],
+    ["video","Deep Dive into LLMs like ChatGPT","Andrej Karpathy","https://www.youtube.com/watch?v=7xTGNNLPyMI","Free"],
+    ["video","Let's build GPT: from scratch, in code","Andrej Karpathy","https://www.youtube.com/watch?v=kCc8FmEb1nY","Free"],
+    ["video","Let's build the GPT Tokenizer","Andrej Karpathy","https://www.youtube.com/watch?v=zduSFxRajkE","Free"]]},
+{ id:"apps", title:"Building with LLMs: RAG, tools and agents", level:"int", weeks:[8,10],
+  why:"This is the day-to-day work of an AI Engineer: turning model APIs into reliable features that answer from your data and take actions. Universities don't teach this yet, so industry courses lead here.",
+  skills:[
+    ["LLM APIs","Messages, streaming, system prompts, token and cost accounting (Claude, OpenAI, open models)"],
+    ["Structured output and tool use","JSON schemas, Pydantic validation, function calling"],
+    ["Embeddings and vector search","Chunking, embedding models, vector stores, hybrid search, reranking"],
+    ["Retrieval-augmented generation","Grounding answers, citations, handling no-answer cases"],
+    ["Agents and workflows","Routing, prompt chaining, tool loops, when not to use an agent"],
+    ["Model Context Protocol","Connecting models to tools and data through MCP servers"],
+    ["Evaluation","Golden datasets, LLM-as-judge, regression tests for prompts"]],
+  project:["Build a RAG assistant over your own documents with citations and a 50-question eval set","Build a tool-using agent that calls at least two real APIs or MCP servers and logs every step"],
+  res:[
+    ["docs","Claude documentation","Anthropic","https://docs.claude.com/","Free"],
+    ["course","Anthropic courses (prompting, tool use, API)","Anthropic · GitHub","https://github.com/anthropics/courses","Free"],
+    ["docs","Building effective agents","Anthropic Engineering","https://www.anthropic.com/engineering/building-effective-agents","Free"],
+    ["docs","OpenAI Cookbook","OpenAI","https://cookbook.openai.com/","Free"],
+    ["docs","Model Context Protocol","modelcontextprotocol.io","https://modelcontextprotocol.io/","Free"],
+    ["course","AI Agents Course","Hugging Face","https://huggingface.co/learn/agents-course","Free"],
+    ["course","Short courses on RAG, agents and evals","DeepLearning.AI","https://www.deeplearning.ai/short-courses/","Free"],
+    ["course","LLM Zoomcamp","DataTalks.Club · GitHub","https://github.com/DataTalksClub/llm-zoomcamp","Free"],
+    ["docs","LangGraph","LangChain","https://langchain-ai.github.io/langgraph/","Free"],
+    ["docs","LlamaIndex","LlamaIndex","https://docs.llamaindex.ai/","Free"],
+    ["docs","Pydantic","pydantic.dev","https://docs.pydantic.dev/","Free"],
+    ["docs","Your AI product needs evals","Hamel Husain","https://hamel.dev/blog/posts/evals/","Free"],
+    ["docs","Ragas: RAG evaluation","Ragas","https://docs.ragas.io/","Free"],
+    ["video","What is Retrieval-Augmented Generation (RAG)?","IBM Technology","https://www.youtube.com/watch?v=T-D1OfcDW1M","Free"],
+    ["video","Learn RAG From Scratch","freeCodeCamp · LangChain","https://www.youtube.com/watch?v=sVcwVQRHIc8","Free"],
+    ["video","How I use LLMs","Andrej Karpathy","https://www.youtube.com/watch?v=EWvNQjAaOHw","Free"],
+    ["video","DeepLearning.AI channel","YouTube channel","https://www.youtube.com/@Deeplearningai","Free"],
+    ["video","Anthropic channel","YouTube channel","https://www.youtube.com/@anthropic-ai","Free"]]},
+{ id:"prod", title:"Production, LLMOps and MLOps", level:"adv", weeks:[6,8],
+  why:"A demo becomes a product when it is deployed, observable, affordable, secure and tested on every change.",
+  skills:[
+    ["Serving with FastAPI","Async endpoints, streaming responses, request validation"],
+    ["Docker and cloud deployment","Images, compose, deploying to AWS, GCP or Azure"],
+    ["CI/CD for AI apps","Automated tests and evals on every pull request"],
+    ["Observability","Tracing, logging prompts and responses, dashboards, alerts"],
+    ["Cost and latency","Caching, prompt caching, batching, model routing, token budgets"],
+    ["Safety and security","Prompt injection, guardrails, PII handling, rate limits"],
+    ["Self-hosted model serving","vLLM, quantisation, GPU sizing"]],
+  project:["Deploy your RAG assistant with Docker and CI, add tracing and a cost-per-request dashboard, and run evals before every release"],
+  res:[
+    ["course","CS329S: Machine Learning Systems Design","Stanford","https://stanford-cs329s.github.io/","Free","Stanford"],
+    ["course","CS246: Mining Massive Data Sets","Stanford","https://web.stanford.edu/class/cs246/","Free","Stanford"],
+    ["book","Machine Learning Systems (CS249r textbook)","Harvard · Vijay Janapa Reddi","https://mlsysbook.ai/","Free","Harvard"],
+    ["course","Professional Certificate in Tiny Machine Learning","HarvardX · edX","https://www.edx.org/certificates/professional-certificate/harvardx-tiny-machine-learning","Free to audit","Harvard"],
+    ["docs","FastAPI Tutorial","fastapi.tiangolo.com","https://fastapi.tiangolo.com/tutorial/","Free"],
+    ["docs","Docker: Get started","Docker","https://docs.docker.com/get-started/","Free"],
+    ["course","Made With ML","Goku Mohandas","https://madewithml.com/","Free"],
+    ["course","MLOps Zoomcamp","DataTalks.Club · GitHub","https://github.com/DataTalksClub/mlops-zoomcamp","Free"],
+    ["course","Full Stack Deep Learning","FSDL","https://fullstackdeeplearning.com/","Free"],
+    ["docs","vLLM documentation","vLLM","https://docs.vllm.ai/","Free"],
+    ["docs","OpenAI Evals","OpenAI · GitHub","https://github.com/openai/evals","Free"],
+    ["book","Designing ML Systems / AI Engineering","Chip Huyen","https://huyenchip.com/books/","Paid"]]},
+{ id:"adv", title:"Advanced specialisation", level:"adv", weeks:[8,12],
+  why:"Go deeper where you want to stand out: adapting models, training them, and keeping up with research.",
+  skills:[
+    ["Fine-tuning with LoRA and PEFT","Dataset prep, adapters, evaluation against the base model"],
+    ["Preference tuning and RL","RLHF, DPO, policy gradients and when they beat prompting"],
+    ["Training at scale","Mixed precision, distributed data parallel, memory budgets"],
+    ["Language models from scratch","Data pipelines, scaling laws, efficient architectures"],
+    ["Generative and multimodal models","Diffusion, VAEs, vision-language models, speech"],
+    ["Reading research","One paper a week, reproducing key results"],
+    ["Open-source contribution","Fixes or features in a library you use"]],
+  project:["Fine-tune an open model with LoRA for a domain task, then publish the dataset card, eval results and a comparison with prompting a frontier model"],
+  res:[
+    ["course","CS336: Language Modeling from Scratch","Stanford","https://stanford-cs336.github.io/","Free","Stanford"],
+    ["video","CS336 lectures (2025)","Stanford Online","https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_","Free","Stanford"],
+    ["course","CS234: Reinforcement Learning","Stanford","https://web.stanford.edu/class/cs234/","Free","Stanford"],
+    ["course","CS236: Deep Generative Models","Stanford","https://deepgenerativemodels.github.io/","Free","Stanford"],
+    ["course","CS224W: Machine Learning with Graphs","Stanford","https://web.stanford.edu/class/cs224w/","Free","Stanford"],
+    ["course","CS197: AI Research Experiences","Harvard","https://www.cs197.seas.harvard.edu/","Free","Harvard"],
+    ["docs","PEFT documentation","Hugging Face","https://huggingface.co/docs/peft","Free"],
+    ["docs","Lil'Log research blog","Lilian Weng","https://lilianweng.github.io/","Free"],
+    ["docs","Kaggle competitions","Kaggle","https://www.kaggle.com/competitions","Free"],
+    ["video","Let's reproduce GPT-2 (124M)","Andrej Karpathy","https://www.youtube.com/watch?v=l8pRSuU81PU","Free"],
+    ["video","How DeepSeek Rewrote the Transformer (MLA)","Welch Labs","https://www.youtube.com/watch?v=0VLAoVGf_74","Free"],
+    ["video","Stanford Online lectures","YouTube channel","https://www.youtube.com/@stanfordonline","Free","Stanford"]]}
+];
+
+/* idea: [id, title, level, phaseId, description, tags, stretch, starterName, starterUrl] */
+const IDEAS = [
+  ["expense","Expense tracker CLI","beg","foundations","Log expenses from the terminal into SQLite and print monthly summaries and category charts.",["Python","SQLite","argparse"],"Import a bank CSV and auto-categorise rows.","Python tutorial","https://docs.python.org/3/tutorial/"],
+  ["apidash","API data collector","beg","foundations","Pull weather, news or exchange-rate data on a schedule, cache it, and show trends.",["HTTP","JSON","caching"],"Add retries, rate limiting and a small web page with FastAPI.","FastAPI tutorial","https://fastapi.tiangolo.com/tutorial/"],
+  ["gdviz","Gradient descent visualiser","beg","math","Animate gradient descent on 2D loss surfaces and compare learning rates and momentum.",["NumPy","calculus","matplotlib"],"Add Adam and show why it converges faster on ravines.","Essence of Calculus","https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr"],
+  ["abtest","A/B test analyser","beg","math","Simulate experiments, compute p-values and confidence intervals, and explain the result in plain words.",["statistics","probability"],"Add a Bayesian version and compare conclusions.","Stat 110 lectures","https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo"],
+  ["chatcli","Your first LLM chat app","beg","apps","A terminal chat with the Claude API that streams replies and saves conversations to disk.",["LLM API","streaming","prompts"],"Add a system-prompt switcher and token-cost display.","Anthropic courses","https://github.com/anthropics/courses"],
+  ["price","Price prediction model","int","ml","Predict house or product prices from tabular data, with a clear validation setup and a model card.",["pandas","gradient boosting","evaluation"],"Explain predictions with SHAP values.","Kaggle datasets","https://www.kaggle.com/datasets"],
+  ["churn","Customer churn classifier","int","ml","Predict which customers will leave, tune for recall, and present the business trade-off.",["classification","imbalanced data","metrics"],"Turn it into a small API with a monitoring notebook.","scikit-learn guide","https://scikit-learn.org/stable/user_guide.html"],
+  ["reviews","Product review sentiment","int","dl","Compare a classical TF-IDF model, a fine-tuned BERT and an LLM prompt on product reviews.",["NLP","fine-tuning","benchmarking"],"Extract the reasons behind negative reviews, not just the label.","Hugging Face datasets","https://huggingface.co/datasets"],
+  ["photos","Product photo classifier","int","dl","Classify product images by category with transfer learning and publish a demo.",["CNNs","transfer learning","PyTorch"],"Detect bad photos (blurry, wrong background) automatically.","Learn PyTorch","https://www.learnpytorch.io/"],
+  ["tinygpt","Tiny GPT on your own text","int","llm","Train a character-level transformer on a corpus you care about and sample from it.",["transformers","training"],"Swap in a BPE tokenizer and compare quality.","nanoGPT","https://github.com/karpathy/nanoGPT"],
+  ["bpe","Tokenizer from scratch","int","llm","Implement byte-pair encoding, train it on text, and compare token counts across languages.",["tokenisation","algorithms"],"Measure how token counts change API cost for the same prompt.","minbpe","https://github.com/karpathy/minbpe"],
+  ["ragdocs","Docs Q&A with citations","int","apps","A RAG assistant over your team's docs that cites sources and says when it doesn't know.",["RAG","embeddings","evals"],"Add hybrid search and a reranker; show the eval score change.","Anthropic quickstarts","https://github.com/anthropics/anthropic-quickstarts"],
+  ["triage","Support ticket triage agent","int","apps","Classify incoming tickets, extract fields as validated JSON, and draft a reply for a human to approve.",["structured output","tool use","Pydantic"],"Route to different tools by ticket type and log every decision.","Building effective agents","https://www.anthropic.com/engineering/building-effective-agents"],
+  ["mcp","MCP server for a tool you use","int","apps","Expose an API or database you work with as an MCP server so Claude can query it safely.",["MCP","APIs","security"],"Add read-only and write tools with confirmation steps.","MCP servers","https://github.com/modelcontextprotocol/servers"],
+  ["meetings","Meeting notes summariser","int","apps","Transcribe audio with Whisper, then summarise decisions and action items with an LLM.",["speech","summarisation","pipelines"],"Speaker labels and a weekly digest across meetings.","Whisper","https://github.com/openai/whisper"],
+  ["listing","Product listing generator","int","apps","Generate e-commerce titles and bullet points from product specs, scored by an LLM judge against a style guide.",["prompting","LLM-as-judge","evals"],"A/B two prompts on 100 products and report which wins.","Your AI product needs evals","https://hamel.dev/blog/posts/evals/"],
+  ["sqlagent","Natural-language to SQL agent","int","apps","Answer questions over a sample database by writing and running SQL, with a read-only guardrail.",["agents","SQL","guardrails"],"Self-correct when a query errors, and show the SQL to the user.","LangGraph","https://github.com/langchain-ai/langgraph"],
+  ["prodrag","Production-grade RAG service","adv","prod","Ship your RAG app with Docker, FastAPI, tracing, caching, a cost-per-request dashboard and evals in CI.",["MLOps","observability","CI/CD"],"Add canary releases that compare eval scores before full rollout.","Made With ML","https://madewithml.com/"],
+  ["redteam","Prompt-injection red-team harness","adv","prod","Attack your own agent with injected instructions in documents and tool output, and measure what gets through.",["security","evals","agents"],"Add defences one at a time and chart the attack success rate.","Ragas","https://docs.ragas.io/"],
+  ["selfhost","Self-hosted model benchmark","adv","prod","Serve an open model with vLLM or llama.cpp and compare latency, throughput and cost against an API.",["serving","quantisation","GPUs"],"Route easy requests to the local model and hard ones to the API.","llama.cpp","https://github.com/ggml-org/llama.cpp"],
+  ["lora","LoRA fine-tune for a domain task","adv","adv","Fine-tune a small open model on your own labelled data and compare it with prompting a frontier model.",["fine-tuning","PEFT","evaluation"],"Try QLoRA on a single consumer GPU.","Unsloth","https://github.com/unslothai/unsloth"],
+  ["dpo","Preference tuning with DPO","adv","adv","Build a small preference dataset and align a model with DPO; measure the change with an LLM judge.",["RLHF","DPO","datasets"],"Compare DPO with supervised fine-tuning on the same data.","Hugging Face smol course","https://github.com/huggingface/smol-course"],
+  ["nanochat","Train a tiny chat model end to end","adv","adv","Go from raw text to a working chat model: tokenizer, pretraining, fine-tuning and a web UI.",["pretraining","scaling","infrastructure"],"Write up cost, time and quality at each stage.","nanochat","https://github.com/karpathy/nanochat"],
+  ["paper","Reproduce a paper result","adv","adv","Pick a recent paper, reproduce one table or figure, and publish a blog post on what you learned.",["research","experiments","writing"],"Open a pull request upstream if you find a bug.","CS197 AI Research","https://www.cs197.seas.harvard.edu/"],
+  ["docai","Document understanding pipeline","adv","adv","Extract tables and fields from invoices or PDFs with a vision-language model and measure accuracy per field.",["multimodal","extraction","evals"],"Handle handwritten notes and low-quality scans.","Hugging Face LLM course","https://huggingface.co/learn/llm-course"]
+];
+
+const OSS = [
+  ["nanoGPT","Smallest readable GPT training code","https://github.com/karpathy/nanoGPT"],
+  ["nanochat","Full stack for a small ChatGPT-style model","https://github.com/karpathy/nanochat"],
+  ["llm.c","GPT-2 training in plain C and CUDA","https://github.com/karpathy/llm.c"],
+  ["minbpe","Minimal byte-pair encoding tokenizer","https://github.com/karpathy/minbpe"],
+  ["Anthropic quickstarts","Starter apps built on the Claude API","https://github.com/anthropics/anthropic-quickstarts"],
+  ["MCP servers","Reference Model Context Protocol servers","https://github.com/modelcontextprotocol/servers"],
+  ["LangGraph","Agent workflows as graphs","https://github.com/langchain-ai/langgraph"],
+  ["Transformers","Hugging Face model library","https://github.com/huggingface/transformers"],
+  ["llama.cpp","Run open models locally on CPU and GPU","https://github.com/ggml-org/llama.cpp"],
+  ["Ollama","Easiest way to run local models","https://github.com/ollama/ollama"],
+  ["Unsloth","Fast, low-memory fine-tuning","https://github.com/unslothai/unsloth"],
+  ["smol course","Hands-on course on aligning small models","https://github.com/huggingface/smol-course"],
+  ["Whisper","Open speech recognition model","https://github.com/openai/whisper"],
+  ["ML for Beginners","Microsoft's 12-week classical ML curriculum","https://github.com/microsoft/ML-For-Beginners"]
+];
+
+const STATUS = ["none","want","building","done"];
+const STATUS_LABEL = {none:"Not started", want:"Want to try", building:"Building", done:"Done"};
+
+/* ---- state (per-viewer, in this browser) ---- */
+const KEY = "ai-engineer-roadmap-v1";
+let done = new Set(), collapsed = new Set(), ideaStatus = {}, mine = [];
+try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); done = new Set(s.done || []); collapsed = new Set(s.collapsed || []); ideaStatus = s.ideaStatus || {}; mine = Array.isArray(s.mine) ? s.mine : []; } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({done:[...done], collapsed:[...collapsed], ideaStatus, mine})); } catch(e) {} }
+let fLevel = "all", fType = "all", fQuery = "", fIdea = "all";
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const itemIds = p => [...p.skills.map((_,j)=>`${p.id}-s${j}`), ...p.project.map((_,j)=>`${p.id}-p${j}`)];
+const phaseNum = id => PHASES.findIndex(p=>p.id===id) + 1;
+const phaseById = id => PHASES.find(p=>p.id===id);
+
+/* ---- render phases ---- */
+const phasesEl = document.getElementById("phases"), segsEl = document.getElementById("segs"), navEl = document.getElementById("nav");
+phasesEl.innerHTML = ""; segsEl.innerHTML = ""; navEl.innerHTML = "";
+const lo = PHASES.reduce((a,p)=>a+p.weeks[0],0), hi = PHASES.reduce((a,p)=>a+p.weeks[1],0);
+document.getElementById("totalWeeks").textContent = `${lo}–${hi} weeks (about ${Math.round(lo/4.3)}–${Math.round(hi/4.3)} months)`;
+
+const uniCounts = {};
+PHASES.forEach(p => p.res.forEach(r => { if(r[5]) uniCounts[r[5]] = (uniCounts[r[5]]||0) + 1; }));
+document.getElementById("kUni").textContent = Object.values(uniCounts).reduce((a,b)=>a+b,0);
+document.getElementById("kUniSub").textContent = Object.entries(uniCounts).map(([k,v])=>`${v} ${k}`).join(" · ");
+
+PHASES.forEach((p, i) => {
+  const L = LV[p.level], n = i + 1, style = `--lvl:${L.c};--lvl-soft:${L.s}`;
+  segsEl.insertAdjacentHTML("beforeend", `<a class="seg" href="#${p.id}" style="${style}" data-seg="${p.id}"><span class="track"><i></i></span><span class="lbl"><b>${n}</b>${esc(p.title)}</span></a>`);
+  navEl.insertAdjacentHTML("beforeend", `<a href="#${p.id}"><b>${n}</b>${esc(p.title.split(":")[0])}</a>`);
+  const skills = p.skills.map(([t,d],j) => `<li data-text="${esc((t+" "+d).toLowerCase())}"><label><input type="checkbox" id="${p.id}-s${j}"><span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></span></label></li>`).join("");
+  const projects = p.project.map((t,j) => `<li data-text="${esc(t.toLowerCase())}"><label><input type="checkbox" id="${p.id}-p${j}"><span><span class="t">${esc(t)}</span></span></label></li>`).join("");
+  const res = p.res.map(([type,t,by,url,cost,org]) => `<li data-type="${type}" data-org="${org||""}" data-text="${esc((t+" "+by+" "+(org||"")).toLowerCase())}"><span class="type ${type}">${TYPE_LABEL[type]}</span><span><a href="${url}" target="_blank" rel="noopener">${esc(t)}</a>${org?`<span class="org">${org}</span>`:""}<span class="by">${esc(by)}</span></span><span class="cost ${/^Free/.test(cost)?"free":""}">${esc(cost)}</span></li>`).join("");
+  const vids = p.res.filter(r=>r[0]==="video").length, unis = p.res.filter(r=>r[5]).length;
+  phasesEl.insertAdjacentHTML("beforeend", `
+  <article class="phase${collapsed.has(p.id)?" collapsed":""}" id="${p.id}" data-level="${p.level}" style="${style}">
+    <div class="phase-head">
+      <div class="pnum">${String(n).padStart(2,"0")}</div>
+      <h2>${esc(p.title)}</h2>
+      <div class="pprog"><span class="val num" data-ppct>0%</span><div class="bar"><i data-pbar></i></div></div>
+      <div class="meta"><span class="lvl">${L.name}</span><span class="num">${p.weeks[0]}–${p.weeks[1]} weeks</span><span class="num">${p.skills.length} skills · ${p.res.length} resources · ${vids} videos · ${unis} university</span><button class="toggle" data-toggle="${p.id}" aria-expanded="${!collapsed.has(p.id)}">${collapsed.has(p.id)?"Show details":"Hide details"}</button></div>
+      <p class="why">${esc(p.why)}</p>
+    </div>
+    <div class="phase-body">
+      <section>
+        <h3>Skills to learn <span class="eyebrow num" data-scount></span></h3>
+        <ul class="checks">${skills}</ul>
+        <div class="project">
+          <span class="eyebrow">Milestone project${p.project.length>1?"s":""}</span>
+          <ul class="checks">${projects}</ul>
+        </div>
+      </section>
+      <section>
+        <h3>Learning resources <span class="eyebrow num" data-rcount></span></h3>
+        <ul class="res">${res}</ul>
+        <p class="empty" data-rempty hidden>No resources of this type in this phase.</p>
+      </section>
+    </div>
+  </article>`);
+});
+navEl.insertAdjacentHTML("beforeend", `<a href="#ideas"><b>★</b>Project ideas</a><a href="#downloads"><b>↓</b>Download</a>`);
+document.querySelectorAll('.checks input').forEach(cb => { cb.checked = done.has(cb.id); });
+
+/* ---- ideas ---- */
+const ideaGrid = document.getElementById("ideaGrid");
+const phaseSel = document.getElementById("ideaPhase");
+phaseSel.innerHTML = PHASES.map((p,i)=>`<option value="${p.id}">${i+1}. ${esc(p.title)}</option>`).join("");
+phaseSel.value = "apps";
+document.getElementById("oss").innerHTML = OSS.map(([n,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a><span>${esc(d)}</span></li>`).join("");
+
+function allIdeas(){
+  return [...IDEAS.map(a=>({id:a[0], title:a[1], level:a[2], phase:a[3], desc:a[4], tags:a[5], stretch:a[6], sName:a[7], sUrl:a[8], mine:false})),
+          ...mine.map(m=>({id:m.id, title:m.title, level:m.level, phase:m.phase, desc:m.notes||"", tags:[], stretch:"", sName:"", sUrl:"", mine:true}))];
+}
+function renderIdeas(){
+  const list = allIdeas().filter(x => fIdea==="all" || (fIdea==="mine" ? x.mine : x.level===fIdea));
+  if(!list.length){ ideaGrid.innerHTML = `<p class="empty">${fIdea==="mine" ? "You haven't added any ideas yet. Use the form below to add your first one." : "No ideas at this level."}</p>`; return; }
+  ideaGrid.innerHTML = list.map(x => {
+    const L = LV[x.level] || LV.int, st = ideaStatus[x.id] || "none";
+    return `<article class="idea" data-status="${st}" style="--lvl:${L.c};--lvl-soft:${L.s}">
+      <div class="top"><span class="lvl">${L.name}${x.mine?" · Mine":""}</span><a class="ph" href="#${x.phase}">Phase ${phaseNum(x.phase)}</a></div>
+      <h3>${esc(x.title)}</h3>
+      ${x.desc?`<p>${esc(x.desc)}</p>`:""}
+      ${x.tags.length?`<div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
+      ${x.stretch?`<p class="stretch"><b>Stretch</b>${esc(x.stretch)}</p>`:""}
+      <div class="foot2">
+        <button class="status" data-idea="${x.id}" data-s="${st}" aria-label="Status: ${STATUS_LABEL[st]}. Click to change.">${STATUS_LABEL[st]}</button>
+        ${x.sUrl?`<a href="${x.sUrl}" target="_blank" rel="noopener" style="font-size:12.5px">Start with ${esc(x.sName)}</a>`:""}
+        ${x.mine?`<button class="linkbtn" data-remove="${x.id}">Remove</button>`:""}
+      </div>
+    </article>`;
+  }).join("");
+}
+ideaGrid.addEventListener("click", e => {
+  const s = e.target.closest("[data-idea]");
+  if(s){ const id = s.dataset.idea, cur = ideaStatus[id] || "none"; const nx = STATUS[(STATUS.indexOf(cur)+1) % STATUS.length]; if(nx==="none") delete ideaStatus[id]; else ideaStatus[id] = nx; save(); renderIdeas(); update(); return; }
+  const r = e.target.closest("[data-remove]");
+  if(r){
+    if(r.dataset.armed !== "1"){ r.dataset.armed = "1"; r.textContent = "Click again to remove"; setTimeout(()=>{ if(r.isConnected){ r.dataset.armed=""; r.textContent="Remove"; } }, 3500); return; }
+    mine = mine.filter(m=>m.id!==r.dataset.remove); delete ideaStatus[r.dataset.remove]; save(); renderIdeas(); update();
+  }
+});
+document.getElementById("addForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const title = document.getElementById("ideaTitle").value.trim(); if(!title) return;
+  mine.push({id:"mine-"+Date.now().toString(36), title, level:document.getElementById("ideaLevel").value, phase:phaseSel.value, notes:document.getElementById("ideaNotes").value.trim()});
+  save(); e.target.reset(); phaseSel.value = "apps"; document.getElementById("ideaLevel").value = "int";
+  fIdea = "mine"; document.querySelectorAll("[data-ilevel]").forEach(x=>x.setAttribute("aria-pressed", String(x.dataset.ilevel==="mine")));
+  renderIdeas(); update();
+});
+document.querySelectorAll("[data-ilevel]").forEach(b => b.addEventListener("click", () => {
+  fIdea = b.dataset.ilevel; document.querySelectorAll("[data-ilevel]").forEach(x=>x.setAttribute("aria-pressed", String(x===b))); renderIdeas();
+}));
+
+/* ---- progress ---- */
+function update(){
+  let total=0, got=0, projTotal=0, projGot=0, weeksLeft=0, current=null;
+  PHASES.forEach((p,i) => {
+    const ids = itemIds(p), d = ids.filter(id=>done.has(id)).length;
+    total += ids.length; got += d;
+    p.project.forEach((_,j)=>{ projTotal++; if(done.has(`${p.id}-p${j}`)) projGot++; });
+    const frac = d/ids.length, mid = (p.weeks[0]+p.weeks[1])/2;
+    weeksLeft += mid*(1-frac);
+    if(current===null && frac<1) current=i;
+    const art = document.getElementById(p.id);
+    art.querySelector("[data-ppct]").textContent = Math.round(frac*100)+"%";
+    art.querySelector("[data-pbar]").style.width = (frac*100)+"%";
+    const sd = p.skills.filter((_,j)=>done.has(`${p.id}-s${j}`)).length;
+    art.querySelector("[data-scount]").textContent = `${sd} / ${p.skills.length} done`;
+    segsEl.querySelector(`[data-seg="${p.id}"] i`).style.width = (frac*100)+"%";
+  });
+  const ideasDone = Object.values(ideaStatus).filter(s=>s==="done").length;
+  const pct = Math.round(got/total*100);
+  document.getElementById("kPct").textContent = pct+"%";
+  document.getElementById("kBar").style.width = pct+"%";
+  document.getElementById("kPctSub").textContent = `${got} of ${total} skills and milestones ticked`;
+  document.getElementById("kProj").textContent = projGot + ideasDone;
+  const cur = current===null ? PHASES.length-1 : current;
+  document.getElementById("kPhase").textContent = current===null ? "Done" : `${cur+1} / ${PHASES.length}`;
+  document.getElementById("kPhaseName").textContent = current===null ? "Every phase complete. Keep shipping." : PHASES[cur].title;
+  segsEl.querySelectorAll(".seg").forEach((s,i)=>s.classList.toggle("current", i===current));
+  const w = Math.round(weeksLeft);
+  document.getElementById("kWeeks").textContent = w===0 ? "0 weeks" : `~${w} weeks`;
+}
+phasesEl.addEventListener("change", e => {
+  if(e.target.matches('.checks input')){ e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); save(); update(); }
+});
+phasesEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-toggle]"); if(!b) return;
+  const id = b.dataset.toggle, art = document.getElementById(id);
+  const isC = art.classList.toggle("collapsed");
+  isC ? collapsed.add(id) : collapsed.delete(id);
+  b.textContent = isC ? "Show details" : "Hide details"; b.setAttribute("aria-expanded", String(!isC)); save();
+});
+
+/* ---- filters ---- */
+const typeOk = li => fType==="all" || (fType==="uni" ? !!li.dataset.org : li.dataset.type===fType);
+function applyFilters(){
+  let anyPhase = false;
+  PHASES.forEach(p => {
+    const art = document.getElementById(p.id);
+    const levelOk = fLevel==="all" || p.level===fLevel;
+    const titleHit = !!fQuery && (p.title+" "+p.why).toLowerCase().includes(fQuery);
+    let rShown = 0, sShown = 0;
+    art.querySelectorAll(".res li").forEach(li => { const ok = typeOk(li) && (!fQuery || titleHit || li.dataset.text.includes(fQuery)); li.hidden = !ok; if(ok) rShown++; });
+    art.querySelectorAll(".checks li").forEach(li => { const ok = !fQuery || titleHit || li.dataset.text.includes(fQuery); li.hidden = !ok; if(ok) sShown++; });
+    art.querySelector("[data-rcount]").textContent = `${rShown} shown`;
+    art.querySelector("[data-rempty]").hidden = rShown>0;
+    art.querySelector(".project").hidden = !art.querySelector(".project li:not([hidden])");
+    const show = levelOk && (!fQuery || rShown>0 || sShown>0);
+    art.hidden = !show; if(show) anyPhase = true;
+    if(fQuery && show) art.classList.remove("collapsed"); else art.classList.toggle("collapsed", collapsed.has(p.id));
+  });
+  document.getElementById("noMatch").hidden = anyPhase;
+}
+document.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => {
+  fLevel = b.dataset.level; document.querySelectorAll("[data-level]").forEach(x=>x.setAttribute("aria-pressed", String(x===b))); applyFilters();
+}));
+document.querySelectorAll("[data-type]").forEach(b => b.addEventListener("click", () => {
+  fType = b.dataset.type; document.querySelectorAll("[data-type]").forEach(x=>x.setAttribute("aria-pressed", String(x===b))); applyFilters();
+}));
+document.getElementById("q").addEventListener("input", e => { fQuery = e.target.value.trim().toLowerCase(); applyFilters(); });
+
+/* ---- downloads ---- */
+const csvCell = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
+const csv = rows => rows.map(r=>r.map(csvCell).join(",")).join("\n") + "\n";
+const today = () => new Date().toISOString().slice(0,10);
+
+function buildMarkdown(){
+  const out = [`# AI Engineer Roadmap`, ``, `Beginner to advanced in 8 phases, about ${lo}–${hi} weeks at 10–15 hours a week. Exported ${today()}.`, ``];
+  PHASES.forEach((p,i) => {
+    out.push(`## ${i+1}. ${p.title}`, ``, `**Level:** ${LV[p.level].name} · **Time:** ${p.weeks[0]}–${p.weeks[1]} weeks`, ``, p.why, ``, `### Skills`);
+    p.skills.forEach(([t,d],j)=>out.push(`- [${done.has(`${p.id}-s${j}`)?"x":" "}] **${t}**: ${d}`));
+    out.push(``, `### Milestone project${p.project.length>1?"s":""}`);
+    p.project.forEach((t,j)=>out.push(`- [${done.has(`${p.id}-p${j}`)?"x":" "}] ${t}`));
+    const uni = p.res.filter(r=>r[5]), other = p.res.filter(r=>!r[5]);
+    if(uni.length){ out.push(``, `### University courses (Stanford, Harvard, MIT)`); uni.forEach(r=>out.push(`- [${r[1]}](${r[3]}) · ${r[5]} · ${TYPE_LABEL[r[0]]} · ${r[4]}`)); }
+    out.push(``, `### Other resources`); other.forEach(r=>out.push(`- [${r[1]}](${r[3]}) · ${r[2]} · ${TYPE_LABEL[r[0]]} · ${r[4]}`));
+    out.push(``);
+  });
+  out.push(`## Project ideas`, ``);
+  allIdeas().forEach(x=>{
+    const st = STATUS_LABEL[ideaStatus[x.id]||"none"];
+    out.push(`- [${ideaStatus[x.id]==="done"?"x":" "}] **${x.title}**${x.mine?" (my idea)":""} · ${LV[x.level].name} · Phase ${phaseNum(x.phase)} · ${st}`);
+    if(x.desc) out.push(`  - ${x.desc}`);
+    if(x.stretch) out.push(`  - Stretch: ${x.stretch}`);
+    if(x.sUrl) out.push(`  - Start with: [${x.sName}](${x.sUrl})`);
+  });
+  out.push(``, `## Open-source projects worth reading`, ``);
+  OSS.forEach(([n,d,u])=>out.push(`- [${n}](${u}): ${d}`));
+  return out.join("\n") + "\n";
+}
+function buildResourcesCsv(){
+  const rows = [["Phase","Phase title","Level","Type","Title","Provider","University","Cost","URL"]];
+  PHASES.forEach((p,i)=>p.res.forEach(r=>rows.push([i+1, p.title, LV[p.level].name, TYPE_LABEL[r[0]], r[1], r[2], r[5]||"", r[4], r[3]])));
+  return csv(rows);
+}
+function buildIdeasCsv(){
+  const rows = [["Title","Source","Level","Phase","Status","Description","Stretch goal","Starter","Starter URL"]];
+  allIdeas().forEach(x=>rows.push([x.title, x.mine?"My idea":"Suggested", LV[x.level].name, `${phaseNum(x.phase)}. ${phaseById(x.phase).title}`, STATUS_LABEL[ideaStatus[x.id]||"none"], x.desc, x.stretch, x.sName, x.sUrl]));
+  return csv(rows);
+}
+function buildOfflineHtml(){
+  const state = JSON.stringify({done:[...done], collapsed:[...collapsed], ideaStatus, mine}).replace(/</g,"\\u003c");
+  const seed = `<script>try{if(!localStorage.getItem("${KEY}"))localStorage.setItem("${KEY}",${JSON.stringify(state)})}catch(e){}<\/script>`;
+  return PRISTINE.replace("<title>", seed + "<title>");
+}
+
+const toast = document.getElementById("toast");
+let downloadsApi; const dlReady = (async () => { try { downloadsApi = window.claude?.use ? await window.claude.use("downloads") : undefined; } catch(e) { downloadsApi = null; } })();
+async function offer(filename, data){
+  await dlReady;
+  if(downloadsApi){
+    try { await downloadsApi.save({filename, data}); toast.textContent = `Saved ${filename}.`; }
+    catch(err){
+      const c = err && err.code;
+      toast.textContent = c==="declined" ? "Download cancelled." : c==="rate_limited" ? "A download prompt is already open. Finish it, then try again." : c==="host_unavailable" ? "This app can't save files. Open the roadmap in a browser or on a computer to download it." : "Downloads aren't available in this view.";
+    }
+    return;
+  }
+  if(downloadsApi === undefined){
+    // Opened as a plain web page (GitHub Pages or a local file): a normal browser download works here.
+    const url = URL.createObjectURL(new Blob([data], {type:"text/plain;charset=utf-8"}));
+    const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000); toast.textContent = `Saved ${filename}.`; return;
+  }
+  toast.textContent = "Downloads aren't available in this view.";
+}
+document.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.dl, d = today();
+  if(k==="md") offer(`ai-engineer-roadmap-${d}.md`, buildMarkdown());
+  if(k==="res") offer(`ai-engineer-resources-${d}.csv`, buildResourcesCsv());
+  if(k==="ideas") offer(`ai-engineer-project-ideas-${d}.csv`, buildIdeasCsv());
+  if(k==="html") offer(`ai-engineer-roadmap-${d}.html`, buildOfflineHtml());
+}));
+
+/* ---- reset (two-step, no confirm dialog) ---- */
+const resetBtn = document.getElementById("reset"); let armed = null;
+resetBtn.addEventListener("click", () => {
+  if(!armed){ resetBtn.textContent = "Click again to clear ticks and statuses"; resetBtn.classList.add("warn"); armed = setTimeout(()=>{ armed=null; resetBtn.textContent="Reset my progress"; resetBtn.classList.remove("warn"); }, 4000); return; }
+  clearTimeout(armed); armed=null; done.clear(); ideaStatus = {}; save();
+  document.querySelectorAll('.checks input').forEach(cb=>cb.checked=false);
+  resetBtn.textContent = "Progress cleared. Your own ideas were kept."; resetBtn.classList.remove("warn"); update(); renderIdeas();
+  setTimeout(()=>{ resetBtn.textContent="Reset my progress"; }, 2500);
+});
+
+renderIdeas(); update(); applyFilters();
+</script>
+</body>
+</html>
